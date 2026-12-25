@@ -1,22 +1,11 @@
 name: me
 
 services:
-  # Tailnet copy — served by Caddy under /me (docker-host.tail91459b.ts.net/me/).
-  me:
-    build:
-      context: .
-    # Locally built image (see README). Not pulled from a registry.
-    image: me:local
-    container_name: me
-    restart: unless-stopped
-    networks:
-      - proxy
-
   # Tailscale sidecar — gives the site its OWN tailnet node
   # (me.tail91459b.ts.net) so the public funnel can be scoped to it alone,
   # leaving every other service on docker-host tailnet-only.
   me-ts:
-    image: tailscale/tailscale:v1.104.4
+    image: tailscale/tailscale:v1.106.6
     container_name: me-ts
     hostname: me
     restart: unless-stopped
@@ -33,7 +22,7 @@ services:
     networks:
       - internal
 
-  # Public copy — same source, rendered with an empty baseurl so it serves at the
+  # Public site — same source, rendered with an empty baseurl so it serves at the
   # node ROOT. Shares the sidecar's network namespace, so it is the only thing
   # the funnel can reach (on 127.0.0.1:80).
   me-public:
@@ -51,6 +40,4 @@ services:
         condition: service_started
 
 networks:
-  proxy:
-    external: true
   internal:

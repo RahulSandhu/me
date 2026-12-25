@@ -8,7 +8,7 @@ permalink: /blog/:title/
 url: "https://docker-host.tail91459b.ts.net"
 baseurl: ""
 
-exclude: [Gemfile, Gemfile.lock, vendor, .bundle, README.md, AGENTS.md, nginx.conf, nginx.root.conf, compose.yaml, Dockerfile]
+exclude: [Gemfile, Gemfile.lock, vendor, .bundle, README.md, AGENTS.md, nginx.root.conf, compose.yaml, Dockerfile]
 
 plugins: [jekyll-feed, jekyll-sitemap]
 
